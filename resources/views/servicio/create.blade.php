@@ -1,0 +1,141 @@
+<head>
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js'
+    ])
+</head>
+
+<div class="min-h-screen bg-gray-100 p-6">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+
+        {{-- HEADER --}}
+        <div class="bg-blue-600 px-8 py-5">
+
+            <h1 class="text-2xl font-bold text-white">
+                Nuevo Servicio
+            </h1>
+
+        </div>
+
+        {{-- ERRORES --}}
+        @if ($errors->any())
+
+            <div class="bg-red-100 border border-red-400 text-red-700 px-6 py-4 m-6 rounded-lg">
+
+                <ul class="list-disc pl-5 space-y-1">
+
+                    @foreach ($errors->all() as $error)
+
+                        <li>{{ $error }}</li>
+
+                    @endforeach
+
+                </ul>
+
+            </div>
+
+        @endif
+
+        {{-- FORMULARIO --}}
+        <form method="POST"
+              action="{{ route('servicio.store') }}"
+              class="p-8 space-y-8">
+
+            @csrf
+
+            {{-- DATOS --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                {{-- CODIGO --}}
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Código
+                    </label>
+
+                    <input type="text"
+                           name="codigo"
+                           value="{{ old('codigo') }}"
+                           class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500"
+                           required>
+
+                </div>
+
+                {{-- ESTADO --}}
+                <div>
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Estado
+                    </label>
+
+                    <select name="estado"
+                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500"
+                            required>
+
+                        <option value="ACTIVO">
+                            ACTIVO
+                        </option>
+
+                        <option value="INACTIVO">
+                            INACTIVO
+                        </option>
+
+                    </select>
+
+                </div>
+
+                {{-- NOMBRE --}}
+                <div class="md:col-span-2">
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           name="nombre"
+                           value="{{ old('nombre') }}"
+                           class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500"
+                           required>
+
+                </div>
+
+                {{-- DESCRIPCION --}}
+                <div class="md:col-span-2">
+
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Descripción
+                    </label>
+
+                    <textarea name="descripcion"
+                              rows="4"
+                              class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500">{{ old('descripcion') }}</textarea>
+
+                </div>
+
+            </div>
+
+            {{-- BOTONES --}}
+            <div class="flex justify-end gap-4 pt-6 border-t">
+
+                <a href="{{ route('servicio.index') }}"
+                   class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold shadow">
+
+                    Guardar Servicio
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
